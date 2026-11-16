@@ -1,0 +1,12 @@
+{
+  "title": "Rick Cabugnason — BSIT Software Development Portfolio",
+  "description": "A responsive portfolio showcasing Rick Cabugnason’s software projects, cloud skills, and remote operations experience for practicum recruiters.",
+  "language": "en",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
