@@ -423,6 +423,118 @@ html {
   color: #cbd5e1;
 }
 
+.project-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 220ms ease;
+}
+
+.project-preview:hover img {
+  transform: scale(1.02);
+}
+
+.project-preview-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+}
+
+.project-highlights {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.project-highlights li + li {
+  margin-top: 4px;
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-dialog {
+  width: 100%;
+  max-width: 960px;
+  border-radius: 16px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #1e293b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lightbox-close {
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: #334155;
+}
+
+.lightbox-body {
+  max-height: 80vh;
+  overflow: auto;
+  padding: 12px;
+  background: #020617;
+}
+
+.lightbox-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 .experience-section {
   margin-top: 104px;
   padding-bottom: 104px;

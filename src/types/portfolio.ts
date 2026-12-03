@@ -6,6 +6,9 @@ export interface Project {
   description: string;
   tags: string[];
   category: Exclude<ProjectCategory, "All">;
+  image?: string;
+  imageAlt?: string;
+  highlights?: string[];
 }
 
 export interface ExperienceItem {

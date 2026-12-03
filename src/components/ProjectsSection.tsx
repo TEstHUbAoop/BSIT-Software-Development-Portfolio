@@ -1,9 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PROJECT_CATEGORIES, PROJECTS } from "@/data/portfolio";
-import type { ProjectCategory } from "@/types/portfolio";
+import type { Project, ProjectCategory } from "@/types/portfolio";
 
 export function ProjectsSection() {
   const [activeTab, setActiveTab] = useState<ProjectCategory>("All");
+  const [previewProject, setPreviewProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    if (!previewProject) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPreviewProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewProject]);
 
   const visibleProjects =
     activeTab === "All"
@@ -44,6 +54,28 @@ export function ProjectsSection() {
             </div>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
+            {project.image && (
+              <button
+                type="button"
+                className="project-preview"
+                onClick={() => setPreviewProject(project)}
+                aria-label={`Expand ${project.title} preview`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.imageAlt ?? `${project.title} preview`}
+                  loading="lazy"
+                />
+                <span className="project-preview-badge">Expand preview</span>
+              </button>
+            )}
+            {project.highlights && project.highlights.length > 0 && (
+              <ul className="project-highlights">
+                {project.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
             <div className="tag-list">
               {project.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
@@ -52,6 +84,38 @@ export function ProjectsSection() {
           </article>
         ))}
       </div>
+
+      {previewProject && previewProject.image && (
+        <div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${previewProject.title} preview`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPreviewProject(null);
+          }}
+        >
+          <div className="lightbox-dialog">
+            <div className="lightbox-header">
+              <span>{previewProject.title}</span>
+              <button
+                type="button"
+                className="lightbox-close"
+                onClick={() => setPreviewProject(null)}
+                aria-label="Close preview"
+              >
+                Close
+              </button>
+            </div>
+            <div className="lightbox-body">
+              <img
+                src={previewProject.image}
+                alt={previewProject.imageAlt ?? `${previewProject.title} preview`}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

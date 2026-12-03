@@ -60,9 +60,17 @@ export const PROJECTS: Project[] = [
     title: "FinMark",
     meta: "Group project",
     description:
-      "A microservice-based subscription platform designed for modularity and reliable service delivery.",
-    tags: ["Microservices", "Web app", "Team"],
+      "A microservice-based subscription and operations portal featuring role-based admin workflows, service catalog management, order approvals, and KPI analytics.",
+    tags: ["Microservices", "Admin UI", "Approval Workflows", "KPI Analytics"],
     category: "Systems",
+    image: `${import.meta.env.BASE_URL}assets/finmark-dashboard.jpg`,
+    imageAlt:
+      "FinMark Corporation Admin Dashboard showing Overview, Services, Orders, Manage services, total subscriptions, revenue collected, and pending approvals",
+    highlights: [
+      "Multi-view workspace across Overview, Services, Orders, and Manage services",
+      "Real-time KPI cards tracking subscriptions, revenue collected, and pending approvals",
+      "Admin role controls, account switching, and approval queue workflows",
+    ],
   },
   {
     title: "Smart Tracking System",
